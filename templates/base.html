@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Мой блог{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 25px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .navbar a:hover {
+            color: #764ba2;
+        }
+        
+        .content {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        .footer {
+            background: #2d3748;
+            color: #a0aec0;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .article-card h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .article-card h2 a {
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .article-card h2 a:hover {
+            color: #667eea;
+        }
+        
+        .article-meta {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .article-excerpt {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            display: inline-block;
+            margin-top: 15px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .read-more:hover {
+            text-decoration: underline;
+        }
+        
+        .full-article {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .full-article h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .full-article-content {
+            color: #444;
+            line-height: 1.8;
+            margin-top: 25px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .info-page {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .info-page h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .info-page p {
+            margin: 15px 0;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .info-page ul {
+            margin: 15px 0 15px 30px;
+        }
+        
+        .info-page li {
+            margin: 8px 0;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📝 Мой блог</h1>
+        <p>Заметки о программировании и IT</p>
+    </div>
+    
+    <div class="navbar">
+        <a href="/">🏠 Главная</a>
+        <a href="/about">ℹ️ О сайте</a>
+        <a href="/contacts">📞 Контакты</a>
+    </div>
+    
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Мой блог. Создано с любовью на Flask + Jinja2</p>
+    </div>
+</body>
+</html>
